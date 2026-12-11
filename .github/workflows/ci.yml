@@ -104,12 +104,12 @@ jobs:
       # action takes the version "in the format of "v0.14.1"" (its action.yml).
       - uses: ariga/setup-atlas@2f3c785c89a15e1c0d07bcae3900fb5feb969eea # v0.3
         with:
-          version: v1.3.4
+          version: v1.4.0
 
       - name: the Atlas CLI is the pinned release
         run: |
           atlas version
-          atlas version | grep -q 'v1.3.4' || { echo "::error::setup-atlas installed another Atlas than v1.3.4"; exit 1; }
+          atlas version | grep -q 'v1.4.0' || { echo "::error::setup-atlas installed another Atlas than v1.4.0"; exit 1; }
 
       - name: gofmt
         run: |
