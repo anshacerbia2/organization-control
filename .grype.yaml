@@ -15,3 +15,56 @@
 # TDD-organization-control-001 §The Migrate Image and Its Exceptions.
 check-for-app-update: false
 ignore:
+  # The database image, pulled and not built: busybox 1.37.0-r31 is in the 2026-12-10 rebuild. The
+  # migrate stage installs 1.37.0-r32, so the version keeps these rules to the database.
+  - vulnerability: CVE-2026-140044
+    package:
+      name: busybox
+      version: 1.37.0-r31
+      type: apk
+      location: /lib/apk/db/installed
+    reason: >-
+      review-by 2027-01-08: affected: detected 2026-12-11: postgres:17.12-alpine3.24
+      (postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c, rebuilt
+      upstream 2026-12-10), the database in deploy/dev/compose.yaml: action: move the pin to the
+      official image that carries busybox 1.37.0-r32, which Alpine ships. BOD 26-04: not publicly
+      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.10);
+      Vulnrichment (CISA ADP) Automatable yes, Technical Impact partial, Exploitation none, so 60
+      days from detection: by 2027-02-09. Reviewed by 2027-01-08 to move the pin once a rebuild
+      carries the fix; if none has by then, the stack builds its own image from the pinned one with
+      the upgrade line (rule 10). Not asked of the upstream: the official images rebuild on their
+      maintainers' schedule. TDD-organization-control-001 §The Migrate Image and Its Exceptions.
+  - vulnerability: CVE-2026-140044
+    package:
+      name: busybox-binsh
+      version: 1.37.0-r31
+      type: apk
+      location: /lib/apk/db/installed
+    reason: >-
+      review-by 2027-01-08: affected: detected 2026-12-11: postgres:17.12-alpine3.24
+      (postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c, rebuilt
+      upstream 2026-12-10), the database in deploy/dev/compose.yaml: action: move the pin to the
+      official image that carries busybox 1.37.0-r32, which Alpine ships. BOD 26-04: not publicly
+      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.10);
+      Vulnrichment (CISA ADP) Automatable yes, Technical Impact partial, Exploitation none, so 60
+      days from detection: by 2027-02-09. Reviewed by 2027-01-08 to move the pin once a rebuild
+      carries the fix; if none has by then, the stack builds its own image from the pinned one with
+      the upgrade line (rule 10). Not asked of the upstream: the official images rebuild on their
+      maintainers' schedule. TDD-organization-control-001 §The Migrate Image and Its Exceptions.
+  - vulnerability: CVE-2026-140044
+    package:
+      name: ssl_client
+      version: 1.37.0-r31
+      type: apk
+      location: /lib/apk/db/installed
+    reason: >-
+      review-by 2027-01-08: affected: detected 2026-12-11: postgres:17.12-alpine3.24
+      (postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c, rebuilt
+      upstream 2026-12-10), the database in deploy/dev/compose.yaml: action: move the pin to the
+      official image that carries busybox 1.37.0-r32, which Alpine ships. BOD 26-04: not publicly
+      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.10);
+      Vulnrichment (CISA ADP) Automatable yes, Technical Impact partial, Exploitation none, so 60
+      days from detection: by 2027-02-09. Reviewed by 2027-01-08 to move the pin once a rebuild
+      carries the fix; if none has by then, the stack builds its own image from the pinned one with
+      the upgrade line (rule 10). Not asked of the upstream: the official images rebuild on their
+      maintainers' schedule. TDD-organization-control-001 §The Migrate Image and Its Exceptions.

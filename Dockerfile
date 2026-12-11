@@ -26,6 +26,10 @@ FROM arigaio/atlas@sha256:f8f5be451e4b102b631c31848eeeeb475b7b807ebca00f3d040eaf
 # postgres:17.12-alpine3.24, rebuilt upstream on 2026-12-10, resolved from Docker Hub on 2026-12-11 --
 # the same image the Control Database runs, so psql matches the server.
 FROM postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c AS migrate
+# CVE-2026-140044 (High, found 2026-12-11): the pinned base carries busybox 1.37.0-r31, and Alpine
+# ships the fix as 1.37.0-r32. The constraint fails the build when no repository has it, and goes when
+# the pin moves to an image that carries the fix (STD-GLB-009 rule 10).
+RUN apk add --no-cache 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
 COPY --from=atlas /atlas /usr/local/bin/atlas
 # Atlas checks for a newer release over HTTPS around every command unless ATLAS_NO_UPDATE_NOTIFIER is
 # set, and may send anonymous telemetry unless ATLAS_NO_ANON_TELEMETRY is true. With both off it
