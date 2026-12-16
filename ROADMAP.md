@@ -728,8 +728,12 @@ the SoA in ISMS-005 change together.
   assigned to the repository owner's account, so GitHub notifies it whatever its watch settings; a
   further failure comments on it, and the next scheduled run that passes closes it. In effect from
   its merge, because `workflow_run` reads the default branch.
-- ⏳ **Secret scanning in CI** (T5, R7; by 15 December 2026), as STD-IAM-001 §5 lists. Today nothing
-  scans a change for a secret before it reaches this public repository.
+- ✅ **Secret scanning in CI** (T5, R7; due 15 December 2026, done 16 December 2026, one day late), as STD-IAM-001 §5 lists.
+  `.github/workflows/secret-scan.yml` runs `scripts/secret-scan.sh` on every push and pull request: gitleaks 8.30.1,
+  pinned by the SHA-256 its release publishes, scans the whole history with findings redacted in the public log.
+  `.gitleaks.toml` extends the default rules and allows only findings that are not secrets, each by path and, where it
+  can, by rule and match, with the reason. The first scan found no secret. GitHub's secret scanning and push protection
+  are on as well (enabled 16 December 2026), with no open alert.
 - ⏳ **The shared workflows are called at a pinned commit** (T6, R14; by 31 December 2026). Today
   `linter.yml` and `deploy-dev-skeleton.yml` are called from scnehaux-architecture's `main` branch,
   so a change there changes what this repository's CI runs.

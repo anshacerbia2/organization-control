@@ -1,0 +1,10 @@
+# gitleaks configuration for scripts/secret-scan.sh (STD-IAM-001 §5, ISMS-005 T5): gitleaks's default
+# rules, and the findings that are not secrets, each allowed as narrowly as it can be, with the reason.
+# A real secret is never allowed here: it is revoked, then removed.
+title = "secret-scan"
+
+[extend]
+useDefault = true
+[[allowlists]]
+description = "migrations/atlas.sum holds Atlas's h1: checksums of the migration files, not keys."
+paths = ['''^migrations/atlas\.sum$''']
