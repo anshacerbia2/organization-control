@@ -15,7 +15,92 @@
 # TDD-organization-control-001 §The Migrate Image and Its Exceptions.
 check-for-app-update: false
 ignore:
-  # The database image, pulled and not built: busybox 1.37.0-r31 is in the 2026-12-10 rebuild. The
+  # Atlas, the third-party binary the migrate image copies and does not build.
+  - vulnerability: GO-2026-7051
+    package:
+      name: golang.org/x/net
+      version: v0.63.0
+      type: go-module
+      location: /usr/local/bin/atlas
+    reason: >-
+      review-by 2026-12-23: affected: detected 2026-12-16: the migrate image (Dockerfile target
+      migrate), whose /usr/local/bin/atlas is arigaio/atlas:1.4.5 (published 2026-12-15), built with
+      go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
+      with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
+      net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
+      BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
+      and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
+      Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
+      KEV applies, 60 days from detection: by 2027-02-14. Atlas has released weekly since 1.4.0;
+      reviewed by 2026-12-23 for the next release. If none carries the fix by 2027-02-07, the image
+      runs Atlas built from source with the fixed toolchain (rule 9) or the finding is raised to the
+      owner. TDD-organization-control-001 §The Migrate Image and Its Exceptions.
+  - vulnerability: GO-2026-7051
+    package:
+      name: stdlib
+      version: go1.26.11
+      type: go-module
+      location: /usr/local/bin/atlas
+    reason: >-
+      review-by 2026-12-23: affected: detected 2026-12-16: the migrate image (Dockerfile target
+      migrate), whose /usr/local/bin/atlas is arigaio/atlas:1.4.5 (published 2026-12-15), built with
+      go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
+      with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
+      net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
+      BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
+      and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
+      Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
+      KEV applies, 60 days from detection: by 2027-02-14. Atlas has released weekly since 1.4.0;
+      reviewed by 2026-12-23 for the next release. If none carries the fix by 2027-02-07, the image
+      runs Atlas built from source with the fixed toolchain (rule 9) or the finding is raised to the
+      owner. TDD-organization-control-001 §The Migrate Image and Its Exceptions.
+  - vulnerability: GO-2026-7052
+    package:
+      name: stdlib
+      version: go1.26.11
+      type: go-module
+      location: /usr/local/bin/atlas
+    reason: >-
+      review-by 2026-12-23: affected: detected 2026-12-16: the migrate image (Dockerfile target
+      migrate), whose /usr/local/bin/atlas is arigaio/atlas:1.4.5 (published 2026-12-15), built with
+      go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
+      with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
+      net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
+      BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
+      and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
+      Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
+      KEV applies, 60 days from detection: by 2027-02-14. Atlas has released weekly since 1.4.0;
+      reviewed by 2026-12-23 for the next release. If none carries the fix by 2027-02-07, the image
+      runs Atlas built from source with the fixed toolchain (rule 9) or the finding is raised to the
+      owner. TDD-organization-control-001 §The Migrate Image and Its Exceptions.
+  - vulnerability: GO-2026-7037
+    package:
+      name: stdlib
+      version: go1.26.11
+      type: go-module
+      location: /usr/local/bin/atlas
+    reason: >-
+      review-by 2026-12-23: affected: detected 2026-12-16: the migrate image (Dockerfile target
+      migrate), whose /usr/local/bin/atlas is arigaio/atlas:1.4.5 (published 2026-12-15), built with
+      go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
+      with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
+      net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
+      BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
+      and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
+      Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
+      KEV applies, 60 days from detection: by 2027-02-14. Atlas has released weekly since 1.4.0;
+      reviewed by 2026-12-23 for the next release. If none carries the fix by 2027-02-07, the image
+      runs Atlas built from source with the fixed toolchain (rule 9) or the finding is raised to the
+      owner. TDD-organization-control-001 §The Migrate Image and Its Exceptions.
+  # The database image, pulled and not built: busybox 1.37.0-r31 is in the 2026-12-10 rebuild and in that of 2026-12-16. The
   # migrate stage installs 1.37.0-r32, so the version keeps these rules to the database.
   - vulnerability: CVE-2026-140044
     package:
@@ -25,10 +110,10 @@ ignore:
       location: /lib/apk/db/installed
     reason: >-
       review-by 2027-01-08: affected: detected 2026-12-11: postgres:17.12-alpine3.24
-      (postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c, rebuilt
-      upstream 2026-12-10), the database in deploy/dev/compose.yaml: action: move the pin to the
+      (postgres@sha256:4d7624c35de186e00bff1f2f8af971310fb6f9e4e2ca2bdc370c33012839cf22, rebuilt
+      upstream 2026-12-16, which still carries 1.37.0-r31), the database in deploy/dev/compose.yaml: action: move the pin to the
       official image that carries busybox 1.37.0-r32, which Alpine ships. BOD 26-04: not publicly
-      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.10);
+      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.15);
       Vulnrichment (CISA ADP) Automatable yes, Technical Impact partial, Exploitation none, so 60
       days from detection: by 2027-02-09. Reviewed by 2027-01-08 to move the pin once a rebuild
       carries the fix; if none has by then, the stack builds its own image from the pinned one with
@@ -42,10 +127,10 @@ ignore:
       location: /lib/apk/db/installed
     reason: >-
       review-by 2027-01-08: affected: detected 2026-12-11: postgres:17.12-alpine3.24
-      (postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c, rebuilt
-      upstream 2026-12-10), the database in deploy/dev/compose.yaml: action: move the pin to the
+      (postgres@sha256:4d7624c35de186e00bff1f2f8af971310fb6f9e4e2ca2bdc370c33012839cf22, rebuilt
+      upstream 2026-12-16, which still carries 1.37.0-r31), the database in deploy/dev/compose.yaml: action: move the pin to the
       official image that carries busybox 1.37.0-r32, which Alpine ships. BOD 26-04: not publicly
-      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.10);
+      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.15);
       Vulnrichment (CISA ADP) Automatable yes, Technical Impact partial, Exploitation none, so 60
       days from detection: by 2027-02-09. Reviewed by 2027-01-08 to move the pin once a rebuild
       carries the fix; if none has by then, the stack builds its own image from the pinned one with
@@ -59,10 +144,10 @@ ignore:
       location: /lib/apk/db/installed
     reason: >-
       review-by 2027-01-08: affected: detected 2026-12-11: postgres:17.12-alpine3.24
-      (postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c, rebuilt
-      upstream 2026-12-10), the database in deploy/dev/compose.yaml: action: move the pin to the
+      (postgres@sha256:4d7624c35de186e00bff1f2f8af971310fb6f9e4e2ca2bdc370c33012839cf22, rebuilt
+      upstream 2026-12-16, which still carries 1.37.0-r31), the database in deploy/dev/compose.yaml: action: move the pin to the
       official image that carries busybox 1.37.0-r32, which Alpine ships. BOD 26-04: not publicly
-      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.10);
+      exposed (internal network only, no published port); not in the KEV (catalog 2026.12.15);
       Vulnrichment (CISA ADP) Automatable yes, Technical Impact partial, Exploitation none, so 60
       days from detection: by 2027-02-09. Reviewed by 2027-01-08 to move the pin once a rebuild
       carries the fix; if none has by then, the stack builds its own image from the pinned one with
