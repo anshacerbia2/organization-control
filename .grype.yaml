@@ -28,7 +28,8 @@ ignore:
       go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
       with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
       net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
-      net/http/httputil's ReverseProxy forwards many trailers; both a denial of service, so partial.
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
       BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
       and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
       Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
@@ -48,7 +49,8 @@ ignore:
       go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
       with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
       net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
-      net/http/httputil's ReverseProxy forwards many trailers; both a denial of service, so partial.
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
       BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
       and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
       Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
@@ -68,7 +70,29 @@ ignore:
       go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
       with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
       net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
-      net/http/httputil's ReverseProxy forwards many trailers; both a denial of service, so partial.
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
+      BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
+      and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
+      Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
+      KEV applies, 60 days from detection: by 2027-02-14. Atlas has released weekly since 1.4.0;
+      reviewed by 2026-12-23 for the next release. If none carries the fix by 2027-02-07, the image
+      runs Atlas built from source with the fixed toolchain (rule 9) or the finding is raised to the
+      owner. TDD-organization-control-001 §The Migrate Image and Its Exceptions.
+  - vulnerability: GO-2026-7037
+    package:
+      name: stdlib
+      version: go1.26.11
+      type: go-module
+      location: /usr/local/bin/atlas
+    reason: >-
+      review-by 2026-12-23: affected: detected 2026-12-16: the migrate image (Dockerfile target
+      migrate), whose /usr/local/bin/atlas is arigaio/atlas:1.4.5 (published 2026-12-15), built with
+      go1.26.11 and golang.org/x/net v0.63.0: action: move the Atlas pin to the first release built
+      with go1.26.12 and x/net v0.64.0 or later. GO-2026-7051 (CVE-2026-97044), excessive CPU in
+      net/http's IDNA processing; GO-2026-7052 (CVE-2026-97047), excessive CPU when
+      net/http/httputil's ReverseProxy forwards many trailers; GO-2026-7037 (CVE-2026-97048),
+      excessive allocation when parsing a media type; each a denial of service, so partial.
       BOD 26-04: not publicly exposed (the migrate image runs once on the stack's internal network
       and connects to nothing but the database); not in the KEV (catalog 2026.12.15); no
       Vulnrichment record on 2026-12-16, so the strictest row for an image not exposed and not in the
