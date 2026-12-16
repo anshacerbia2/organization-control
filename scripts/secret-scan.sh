@@ -21,5 +21,6 @@ curl -fsSL --retry 3 -o "$work/gitleaks.tar.gz" \
 echo "${sha256}  ${work}/gitleaks.tar.gz" | sha256sum -c --quiet -
 tar -xzf "$work/gitleaks.tar.gz" -C "$work" gitleaks
 
-# git mode reads every commit reachable from the checkout, which fetches the whole history.
-"$work/gitleaks" git --redact --no-banner --exit-code 1 --verbose .
+# git mode reads every commit reachable from the checkout, which fetches the whole history. The
+# configuration is the repository's .gitleaks.toml, which extends gitleaks's default rules.
+"$work/gitleaks" git --config .gitleaks.toml --redact --no-banner --exit-code 1 --verbose .
