@@ -14,8 +14,8 @@ name: scnehaux-organization-control-dev
 
 services:
   postgres:
-    # postgres:17.12-alpine3.24, rebuilt upstream on 2026-12-10, resolved from Docker Hub on 2026-12-11
-    image: postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c
+    # postgres:17.12-alpine3.24, rebuilt upstream on 2026-12-16, resolved from Docker Hub on 2026-12-16
+    image: postgres@sha256:4d7624c35de186e00bff1f2f8af971310fb6f9e4e2ca2bdc370c33012839cf22
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}

@@ -8,8 +8,8 @@
 #
 # Every base is pinned by digest. The tag each digest was resolved from is beside it.
 
-# golang:1.26.9-alpine
-FROM golang@sha256:cdfd4fe2da6b225d8b40c6b7a105736e548e83ff56d5d8f9394446eeb5eb84e0 AS build
+# golang:1.26.12-alpine, resolved from Docker Hub on 2026-12-16
+FROM golang@sha256:426fae1bef2c468880e78a07e6d4ebf66488d516850a135b8fa2e8abdf45f3dd AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 ARG GOPROXY=https://proxy.golang.org,direct
@@ -17,15 +17,15 @@ RUN if [ "$GOPROXY" = "direct" ]; then apk add --no-cache git; fi && go mod down
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/ ./cmd/organization-control ./cmd/organization-migrate
 
-# arigaio/atlas:1.4.0, resolved from Docker Hub on 2026-12-11 (pushed 2026-11-17). 1.3.4 and 1.3.9
+# arigaio/atlas:1.4.5, resolved from Docker Hub on 2026-12-16 (pushed 2026-12-15). 1.3.4 and 1.3.9
 # carried andybalholm/brotli v1.2.0 (GO-2026-6888, Critical, in the CISA KEV catalogue) and
 # klauspost/compress v1.18.7 (GO-2026-6865, High), which the gate found from 2026-11-05
 # (TDD-organization-control-001 §The Migrate Image and Its Exceptions).
-FROM arigaio/atlas@sha256:f8f5be451e4b102b631c31848eeeeb475b7b807ebca00f3d040eafbf06cc864c AS atlas
+FROM arigaio/atlas@sha256:f8db9ae565ca207ce3a65897f54bac840f25c0e05ccffda8e29fec0a7a37a677 AS atlas
 
-# postgres:17.12-alpine3.24, rebuilt upstream on 2026-12-10, resolved from Docker Hub on 2026-12-11 --
+# postgres:17.12-alpine3.24, rebuilt upstream on 2026-12-16, resolved from Docker Hub on 2026-12-16 --
 # the same image the Control Database runs, so psql matches the server.
-FROM postgres@sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c AS migrate
+FROM postgres@sha256:4d7624c35de186e00bff1f2f8af971310fb6f9e4e2ca2bdc370c33012839cf22 AS migrate
 # CVE-2026-140044 (High, found 2026-12-11): the pinned base carries busybox 1.37.0-r31, and Alpine
 # ships the fix as 1.37.0-r32. The constraint fails the build when no repository has it, and goes when
 # the pin moves to an image that carries the fix (STD-GLB-009 rule 10).
