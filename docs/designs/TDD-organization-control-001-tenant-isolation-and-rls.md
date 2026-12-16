@@ -3,12 +3,12 @@ doc_meta:
   id: TDD-organization-control-001
   title: Tenant Isolation and Row-Level Security
   owner: Core Platform Team
-  version: 1.35.2
+  version: 1.35.3
   status: approved
   classification: restricted
   review_cycle_days: 90
   created_date: 2026-08-10
-  last_reviewed: 2026-11-13
+  last_reviewed: 2026-12-15
   parent_sad: SAD-004
 ---
 
@@ -2248,6 +2248,8 @@ identity-control records the same decisions, in its TDD-001 1.31.0.
 **1.35.1: libxslt and krb5-libs (2026-11-11).** The scan of 2026-11-11 found libxslt 1.1.43-r3 (CVE-2026-125350, in the KEV since 2026-11-10; CVE-2026-87636; CVE-2026-9947) and krb5-libs 1.22.2-r1 (nine High) in the PostgreSQL base. The migrate stage requires ``libxslt>=1.1.43-r4`` and ``krb5-libs>=1.22.3-r0`` (rule 10). The database image waits under `affected` rules reviewed by 2026-11-14: CVE-2026-125350 has no Vulnrichment record yet, so the strictest row for an image not exposed and in the KEV applies, 3 days. The pin moves to the PostgreSQL 17.12 image, scheduled for 2026-11-12, if it carries the fixes; if it is not published by 2026-11-13, the database runs an image built from the pinned one with the upgrade line (rule 10).
 
 **1.35.2: PostgreSQL 17.12 (2026-11-13).** `postgres:17.12-alpine3.24` was published on 2026-11-12 (`sha256:34261f594522cf41dfcb76aefd42b9d201098b0e6b23c9c68733f169e4218b6f`), the upstream rebuild rule 10 waited for. The pin moves to it in `deploy/dev/compose.yaml` and the migrate stage. The image scan of the branch ([run 43410483560](https://github.com/anshacerbia2/organization-control/actions/runs/43410483560)) finds none of zlib CVE-2026-4738, libxslt CVE-2026-125350 (in the KEV), CVE-2026-87636 and CVE-2026-9947, or the nine krb5-libs findings, so the thirteen database exceptions go, and so does the migrate stage's upgrade line, whose packages the base now carries. Under STD-GLB-009 rule 8 as changed on 2026-11-12, the findings close on the development server when it runs this pin, not at this merge; libxslt's time ends on 2026-11-14 (ISMS-008 NC-5).
+
+**1.35.3: Atlas 1.4.0, the PostgreSQL rebuild, x/net and busybox (2026-12-15).** The daily scan failed from 2026-11-19 and nobody acted on it for more than three weeks (#98; ISMS-008): first on libssl3/libcrypto3 3.5.9-r0 and libxml2 2.13.9-r2 in `postgres:17.12-alpine3.24` as published on 2026-11-12, then, once the brotli rule passed its review date of 2026-11-20, at the rule check, which stops the scan before it lists anything. GO-2026-6888 is in the KEV, and its time under rule 8 ended on 2026-11-20; it closes late. Atlas 1.4.0 (pushed 2026-11-17, `sha256:f8f5be451e4b102b631c31848eeeeb475b7b807ebca00f3d040eafbf06cc864c`) carries neither `andybalholm/brotli` v1.2.0 nor `klauspost/compress` v1.18.7: with both rules removed, the image scan of the branch ([run](https://github.com/anshacerbia2/organization-control/actions/runs/48804452276)) finds nothing in `/usr/local/bin/atlas`, so GO-2026-6888 and GO-2026-6865 go, and CI's `setup-atlas` returns to the migrate image's release (it had stayed on v1.3.4 when the image moved to 1.3.9). The PostgreSQL pin moves to Docker Hub's rebuild of 2026-12-10 (`sha256:df4939fd88f9ee26401fafed5288c170bd5898da6bf640aa904192aed8f18c1c`), which carries the OpenSSL and libxml2 fixes. That rebuild carries busybox, busybox-binsh and ssl_client 1.37.0-r31 (CVE-2026-140044, High; Vulnrichment Automatable yes, Technical Impact partial): the migrate stage requires 1.37.0-r32 (rule 10), and the database image, pulled and not built, waits for the next upstream rebuild under `affected` rules reviewed by 2027-01-08, with 60 days from detection, to 2027-02-09. `govulncheck` finds GO-2026-7052 (CVE-2026-97047, published 2026-12-08) reached through `golang.org/x/net` v0.60.0, which moves to v0.64.0. Under rule 8 each finding closes on the development server when it runs this change, not at merge.
 
 **What was rejected in 1.34.0.**
 
